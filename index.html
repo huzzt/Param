@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Param — AI-Powered Development, Redefined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple-deep: #1a0030;
+      --purple-mid: #3d0068;
+      --purple-bright: #7c00d4;
+      --purple-glow: #a855f7;
+      --purple-light: #c084fc;
+      --red-deep: #5c0011;
+      --red-mid: #991b1b;
+      --red-bright: #dc2626;
+      --red-vivid: #ef4444;
+      --red-glow: #f87171;
+      --crimson: #be123c;
+      --white: #ffffff;
+      --off-white: #f5f0ff;
+      --muted: #c4b5d8;
+      --dark-surface: #0d0018;
+      --card-bg: rgba(124,0,212,0.08);
+      --card-border: rgba(168,85,247,0.2);
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--dark-surface);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ========= NOISE OVERLAY ========= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.5;
+    }
+
+    /* ========= BACKGROUND ORBS ========= */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,0,212,0.35) 0%, transparent 70%);
+      top: -200px; left: -200px;
+      animation: orbFloat1 12s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(220,38,38,0.3) 0%, transparent 70%);
+      top: 30%; right: -150px;
+      animation: orbFloat2 15s ease-in-out infinite;
+    }
+    .orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(190,18,60,0.25) 0%, transparent 70%);
+      bottom: 20%; left: 20%;
+      animation: orbFloat3 18s ease-in-out infinite;
+    }
+
+    @keyframes orbFloat1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+    @keyframes orbFloat2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,60px)} }
+    @keyframes orbFloat3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,-50px)} }
+
+    /* ========= NAV ========= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13,0,24,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(124,0,212,0.2);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--purple-glow), var(--red-vivid));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      padding: 9px 20px;
+      border: 1px solid rgba(168,85,247,0.4);
+      background: transparent;
+      color: var(--purple-light);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--purple-glow);
+      background: rgba(124,0,212,0.15);
+      color: var(--white);
+    }
+
+    .btn-primary {
+      padding: 9px 22px;
+      background: linear-gradient(135deg, var(--purple-bright), var(--red-bright));
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 0 20px rgba(124,0,212,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 30px rgba(220,38,38,0.5);
+    }
+
+    /* ========= HERO ========= */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 60px 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border: 1px solid rgba(239,68,68,0.4);
+      border-radius: 100px;
+      background: rgba(220,38,38,0.1);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--red-glow);
+      margin-bottom: 36px;
+      animation: fadeSlideDown 0.8s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--red-vivid);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 8vw, 108px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -4px;
+      max-width: 980px;
+      margin-bottom: 28px;
+      animation: fadeSlideDown 0.8s ease 0.1s both;
+    }
+
+    .hero-title .line-plain { color: var(--white); display: block; }
+    .hero-title .line-gradient {
+      display: block;
+      background: linear-gradient(135deg, var(--purple-glow) 0%, var(--red-vivid) 60%, var(--red-glow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+      font-weight: 400;
+      animation: fadeSlideDown 0.8s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      animation: fadeSlideDown 0.8s ease 0.3s both;
+    }
+
+    .btn-large {
+      padding: 16px 36px;
+      font-size: 15px;
+      border-radius: 6px;
+    }
+
+    .btn-outline-large {
+      padding: 15px 35px;
+      border: 1px solid rgba(168,85,247,0.5);
+      background: transparent;
+      color: var(--purple-light);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .btn-outline-large:hover {
+      background: rgba(124,0,212,0.2);
+      border-color: var(--purple-glow);
+      color: var(--white);
+    }
+
+    .install-snippet {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(124,0,212,0.25);
+      border-radius: 8px;
+      animation: fadeSlideDown 0.8s ease 0.4s both;
+    }
+
+    .install-snippet code {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--purple-light);
+    }
+
+    .copy-btn {
+      background: rgba(124,0,212,0.3);
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      transition: all 0.2s;
+    }
+    .copy-btn:hover { background: rgba(124,0,212,0.6); color: var(--white); }
+
+    /* ========= DEMO WINDOW ========= */
+    .hero-demo {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 60px auto 0;
+      animation: fadeSlideUp 1s ease 0.5s both;
+    }
+
+    .demo-window {
+      background: rgba(20, 0, 40, 0.9);
+      border: 1px solid rgba(124,0,212,0.35);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.7), 0 0 60px rgba(124,0,212,0.2);
+    }
+
+    .demo-titlebar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      background: rgba(124,0,212,0.1);
+      border-bottom: 1px solid rgba(124,0,212,0.2);
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-red { background: var(--red-bright); }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .demo-filename {
+      margin-left: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .demo-body {
+      padding: 28px 32px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 2;
+    }
+
+    .code-line { display: flex; gap: 20px; }
+    .ln { color: rgba(168,85,247,0.3); min-width: 20px; user-select: none; }
+    .kw { color: #c084fc; }
+    .fn { color: #f87171; }
+    .str { color: #86efac; }
+    .cm { color: rgba(196,181,216,0.4); font-style: italic; }
+    .var { color: var(--white); }
+    .op { color: var(--muted); }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 16px;
+      background: var(--purple-glow);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ========= SECTION COMMON ========= */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 100px 60px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red-glow);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    /* ========= FEATURES GRID ========= */
+    .features-section { background: rgba(124,0,212,0.03); }
+
+    .features-header { text-align: center; margin-bottom: 70px; }
+    .features-header .section-sub { margin: 0 auto; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      padding: 36px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(124,0,212,0.1) 0%, rgba(220,38,38,0.05) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(168,85,247,0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(124,0,212,0.15);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(124,0,212,0.3), rgba(220,38,38,0.2));
+      border: 1px solid rgba(168,85,247,0.3);
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .feature-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ========= SPEC STEPS ========= */
+    .spec-section .section-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .spec-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .spec-step {
+      display: flex;
+      gap: 20px;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(124,0,212,0.15);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .spec-step:last-child { border-bottom: none; }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(124,0,212,0.15);
+      border: 1px solid rgba(168,85,247,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--purple-glow);
+      font-weight: 700;
+      transition: all 0.25s;
+    }
+
+    .spec-step:hover .step-num,
+    .spec-step.active .step-num {
+      background: linear-gradient(135deg, var(--purple-bright), var(--red-bright));
+      border-color: transparent;
+      color: white;
+    }
+
+    .step-content h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .spec-visual {
+      background: rgba(20, 0, 40, 0.8);
+      border: 1px solid rgba(124,0,212,0.3);
+      border-radius: 12px;
+      padding: 32px;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+    }
+
+    .spec-item {
+      background: rgba(124,0,212,0.1);
+      border: 1px solid rgba(168,85,247,0.2);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      animation: fadeIn 0.5s ease both;
+    }
+
+    .spec-item-header {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple-light);
+      margin-bottom: 8px;
+    }
+
+    .spec-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      background: rgba(220,38,38,0.2);
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 4px;
+      font-size: 10px;
+      color: var(--red-glow);
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+    }
+
+    /* ========= HOOKS SECTION ========= */
+    .hooks-section .section-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hooks-visual {
+      order: -1;
+    }
+
+    .terminal {
+      background: #0a0015;
+      border: 1px solid rgba(124,0,212,0.3);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(124,0,212,0.1);
+      border-bottom: 1px solid rgba(124,0,212,0.2);
+    }
+
+    .terminal-title {
+      margin-left: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .terminal-body {
+      padding: 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .t-prompt { color: var(--purple-glow); }
+    .t-cmd { color: var(--white); }
+    .t-output { color: var(--muted); }
+    .t-success { color: #4ade80; }
+    .t-warn { color: #fbbf24; }
+    .t-error { color: var(--red-glow); }
+    .t-info { color: var(--purple-light); }
+
+    /* ========= TESTIMONIALS ========= */
+    .testimonials-section {
+      background: rgba(220,38,38,0.03);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 60px;
+    }
+
+    .testimonial-card {
+      padding: 32px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(124,0,212,0.18);
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(168,85,247,0.35);
+      background: rgba(124,0,212,0.06);
+      transform: translateY(-3px);
+    }
+
+    .testimonial-quote {
+      font-size: 15px;
+      color: #d4c8e8;
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-bright), var(--red-bright));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      color: white;
+    }
+
+    .author-name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .author-role {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ========= PRICING ========= */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .pricing-card {
+      padding: 40px 36px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(220,38,38,0.5);
+      background: rgba(220,38,38,0.06);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--red-bright), var(--crimson));
+      color: white;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+    }
+
+    .plan-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .plan-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 4px;
+    }
+
+    .plan-price span {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .plan-period {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #d4c8e8;
+    }
+
+    .check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(124,0,212,0.25);
+      border: 1px solid rgba(168,85,247,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .check.red {
+      background: rgba(220,38,38,0.2);
+      border-color: rgba(239,68,68,0.4);
+    }
+
+    .btn-plan {
+      width: 100%;
+      padding: 14px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      transition: all 0.25s;
+    }
+
+    .btn-plan-ghost {
+      background: rgba(124,0,212,0.12);
+      color: var(--purple-light);
+      border: 1px solid rgba(168,85,247,0.3);
+    }
+
+    .btn-plan-ghost:hover {
+      background: rgba(124,0,212,0.25);
+      color: white;
+    }
+
+    .btn-plan-primary {
+      background: linear-gradient(135deg, var(--red-bright), var(--crimson));
+      color: white;
+      box-shadow: 0 8px 30px rgba(220,38,38,0.4);
+    }
+
+    .btn-plan-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(220,38,38,0.55);
+    }
+
+    /* ========= CTA SECTION ========= */
+    .cta-section {
+      padding: 120px 60px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .cta-glow {
+      position: absolute;
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(124,0,212,0.25) 0%, rgba(220,38,38,0.15) 50%, transparent 70%);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cta-section .section-title { font-size: clamp(40px, 6vw, 72px); }
+
+    /* ========= FOOTER ========= */
+    footer {
+      border-top: 1px solid rgba(124,0,212,0.2);
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-brand .logo { font-size: 24px; }
+
+    .footer-tagline {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(124,0,212,0.15);
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(196,181,216,0.5);
+    }
+
+    /* ========= DIVIDER ========= */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124,0,212,0.3) 30%, rgba(220,38,38,0.3) 70%, transparent);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========= ANIMATIONS ========= */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ========= SCROLL ANIMATE ========= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========= RESPONSIVE ========= */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 120px 24px 60px; }
+      .section-inner { padding: 70px 24px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .spec-section .section-inner,
+      .hooks-section .section-inner { grid-template-columns: 1fr; }
+      .hooks-visual { order: 0; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .cta-section { padding: 80px 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions a, .hero-actions button { width: 100%; text-align: center; }
+      footer { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BG ORBS -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Param</div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#">Docs</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#" class="btn-ghost">Sign In</a>
+      <a href="#" class="btn-primary">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">✦ Now in Public Preview — AI Agents for Every Dev</div>
+
+    <h1 class="hero-title">
+      <span class="line-plain">Ship code</span>
+      <span class="line-gradient">ten times faster.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Param is the AI development environment that transforms your ideas into production-ready code through spec-driven agents, intelligent context, and autonomous workflows.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#" class="btn-primary btn-large">Download Free</a>
+      <a href="#how-it-works" class="btn-outline-large">Watch Demo</a>
+    </div>
+
+    <div class="install-snippet">
+      <code>curl -fsSL https://cli.param.dev/install | bash</code>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText('curl -fsSL https://cli.param.dev/install | bash');this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+    </div>
+
+    <!-- DEMO WINDOW -->
+    <div class="hero-demo">
+      <div class="demo-window">
+        <div class="demo-titlebar">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+          <span class="demo-filename">param / spec-agent.ts</span>
+        </div>
+        <div class="demo-body">
+          <div class="code-line"><span class="ln">1</span><span class="cm">// Param AI Agent — Spec-Driven Development</span></div>
+          <div class="code-line"><span class="ln">2</span><span class="kw">import</span> <span class="var">{ ParamAgent, defineSpec }</span> <span class="kw">from</span> <span class="str">'@param/core'</span><span class="op">;</span></div>
+          <div class="code-line"><span class="ln">3</span><span class="var"></span></div>
+          <div class="code-line"><span class="ln">4</span><span class="kw">const</span> <span class="var">spec</span> <span class="op">=</span> <span class="fn">defineSpec</span><span class="op">({</span></div>
+          <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;<span class="var">goal</span><span class="op">:</span> <span class="str">'Build a real-time dashboard with auth'</span><span class="op">,</span></div>
+          <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;<span class="var">tech</span><span class="op">:</span> <span class="op">[</span><span class="str">'React'</span><span class="op">,</span> <span class="str">'TypeScript'</span><span class="op">,</span> <span class="str">'PostgreSQL'</span><span class="op">],</span></div>
+          <div class="code-line"><span class="ln">7</span>&nbsp;&nbsp;<span class="var">hooks</span><span class="op">:</span> <span class="op">{</span> <span class="var">onSave</span><span class="op">:</span> <span class="str">'generate-tests'</span><span class="op">,</span> <span class="var">onCommit</span><span class="op">:</span> <span class="str">'write-docs'</span> <span class="op">}</span></div>
+          <div class="code-line"><span class="ln">8</span><span class="op">});</span></div>
+          <div class="code-line"><span class="ln">9</span><span class="var"></span></div>
+          <div class="code-line"><span class="ln">10</span><span class="kw">const</span> <span class="var">agent</span> <span class="op">=</span> <span class="kw">new</span> <span class="fn">ParamAgent</span><span class="op">(</span><span class="var">spec</span><span class="op">);</span></div>
+          <div class="code-line"><span class="ln">11</span><span class="kw">await</span> <span class="var">agent</span><span class="op">.</span><span class="fn">build</span><span class="op">();</span>&nbsp;<span class="cm">// ✓ 47 files generated in 12.3s</span><span class="cursor-blink"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="section-inner">
+      <div class="features-header reveal">
+        <div class="section-label">// Core Capabilities</div>
+        <h2 class="section-title">Everything you need to<br>build at full speed</h2>
+        <p class="section-sub">Param combines spec-driven development, autonomous agents, and smart context to help individual developers and teams 10x their velocity.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">⚙️</div>
+          <h3 class="feature-title">Spec-Driven Development</h3>
+          <p class="feature-desc">Turn natural language into structured requirements, acceptance criteria, and implementation tasks — automatically, with best-practice EARS notation.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🤖</div>
+          <h3 class="feature-title">Autonomous Agents</h3>
+          <p class="feature-desc">Delegate entire feature builds, bug hunts, and refactors to Param agents. They plan, implement, and verify — you approve and ship.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🪝</div>
+          <h3 class="feature-title">Agent Hooks</h3>
+          <p class="feature-desc">Trigger AI workflows on file save, commit, PR open, or deploy. Auto-generate tests, docs, changelogs, and performance reports without lifting a finger.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔌</div>
+          <h3 class="feature-title">Native MCP Support</h3>
+          <p class="feature-desc">Connect to databases, APIs, docs sites, design tools, and more via Model Context Protocol — remote or local — inside your workflow.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🖥️</div>
+          <h3 class="feature-title">Powerful CLI</h3>
+          <p class="feature-desc">Access the full power of Param from your terminal — locally or over SSH. Run agents in CI/CD pipelines, automated scripts, and headless environments.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔒</div>
+          <h3 class="feature-title">Enterprise Security</h3>
+          <p class="feature-desc">SOC 2 compliant. Your code never leaves your environment unless you say so. Granular access controls, SSO, and private deployment options.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="spec-section" id="how-it-works">
+    <div class="section-inner">
+      <div class="spec-steps">
+        <div class="section-label reveal">// Spec-Driven Workflow</div>
+        <h2 class="section-title reveal">From prompt to<br>production in 3 steps</h2>
+        <p class="section-sub reveal" style="margin-bottom:40px">Param structures the chaos of AI coding so your team can move fast without breaking things.</p>
+
+        <div class="spec-step active reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Define your requirements</h3>
+            <p>Type your idea in plain English. Param converts it to precise requirements and acceptance criteria with industry-standard EARS notation.</p>
+          </div>
+        </div>
+        <div class="spec-step reveal">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Get an architecture plan</h3>
+            <p>Param analyzes your codebase and generates a tech stack, system design, and architecture that fits your constraints and scales with your needs.</p>
+          </div>
+        </div>
+        <div class="spec-step reveal">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Execute with agents</h3>
+            <p>Param breaks the plan into discrete, dependency-aware tasks and autonomously implements them — complete with tests and documentation.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-visual reveal">
+        <div style="font-family:var(--font-mono);font-size:11px;color:rgba(168,85,247,0.6);margin-bottom:8px">PARAM SPEC — auth-dashboard.spec.md</div>
+        <div class="spec-item">
+          <div class="spec-tag">REQUIREMENT</div>
+          <div class="spec-item-header">User Authentication</div>
+          When a user submits valid credentials, the system shall authenticate and redirect to /dashboard within 300ms.
+        </div>
+        <div class="spec-item">
+          <div class="spec-tag">ARCHITECTURE</div>
+          <div class="spec-item-header">Stack Decision</div>
+          Next.js 15 · Prisma ORM · PostgreSQL · NextAuth · Vercel Edge
+        </div>
+        <div class="spec-item">
+          <div class="spec-tag">TASK 1 / 8</div>
+          <div class="spec-item-header">Scaffold Auth Module</div>
+          <span style="color:#4ade80">✓ Completed</span> — 12 files, 847 lines generated
+        </div>
+        <div class="spec-item">
+          <div class="spec-tag">TASK 2 / 8</div>
+          <div class="spec-item-header">Build Dashboard Layout</div>
+          <span style="color:var(--purple-glow)">⟳ In progress...</span> <span class="cursor-blink"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- AGENT HOOKS -->
+  <section class="hooks-section" id="agents">
+    <div class="section-inner">
+      <div class="hooks-visual reveal">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+            <span class="terminal-title">param — terminal</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">$</span> <span class="t-cmd">param hooks list</span></div>
+            <div class="t-info">› Active hooks (3)</div>
+            <div class="t-output">&nbsp;&nbsp;on:save     → generate-unit-tests</div>
+            <div class="t-output">&nbsp;&nbsp;on:commit   → write-jsdoc-comments</div>
+            <div class="t-output">&nbsp;&nbsp;on:push     → analyze-bundle-size</div>
+            <br>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">param run "add rate limiting to /api/auth"</span></div>
+            <div class="t-info">› Analyzing codebase...</div>
+            <div class="t-output">&nbsp;&nbsp;Found: express-rate-limit compatible setup</div>
+            <div class="t-success">&nbsp;&nbsp;✓ middleware/rateLimiter.ts — created</div>
+            <div class="t-success">&nbsp;&nbsp;✓ api/auth/index.ts — updated</div>
+            <div class="t-success">&nbsp;&nbsp;✓ 4 unit tests generated</div>
+            <div class="t-warn">&nbsp;&nbsp;⚠ Env var RATE_LIMIT_MAX not set</div>
+            <br>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">_</span><span class="cursor-blink"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label reveal">// Intelligent Automation</div>
+        <h2 class="section-title reveal">Agents that work<br>while you think</h2>
+        <p class="section-sub reveal">Set up hooks once. Param agents run in the background — generating tests, writing docs, optimizing performance — every time an event triggers them.</p>
+        <br><br>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="feature-card reveal" style="padding:20px 24px;display:flex;gap:16px;align-items:flex-start">
+            <div class="feature-icon" style="width:36px;height:36px;font-size:16px;flex-shrink:0;margin:0">💾</div>
+            <div>
+              <div class="feature-title" style="font-size:15px;margin-bottom:4px">On File Save</div>
+              <div class="feature-desc" style="font-size:13px">Auto-generate unit tests, lint fixes, and inline documentation the moment you save.</div>
+            </div>
+          </div>
+          <div class="feature-card reveal" style="padding:20px 24px;display:flex;gap:16px;align-items:flex-start">
+            <div class="feature-icon" style="width:36px;height:36px;font-size:16px;flex-shrink:0;margin:0">📦</div>
+            <div>
+              <div class="feature-title" style="font-size:15px;margin-bottom:4px">On Git Commit</div>
+              <div class="feature-desc" style="font-size:13px">Draft semantic commit messages, changelogs, and PR descriptions automatically.</div>
+            </div>
+          </div>
+          <div class="feature-card reveal" style="padding:20px 24px;display:flex;gap:16px;align-items:flex-start">
+            <div class="feature-icon" style="width:36px;height:36px;font-size:16px;flex-shrink:0;margin:0">🚀</div>
+            <div>
+              <div class="feature-title" style="font-size:15px;margin-bottom:4px">On Deploy</div>
+              <div class="feature-desc" style="font-size:13px">Run bundle analysis, security scans, and performance audits — automatically on every push.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center;margin-bottom:0">
+        <div class="section-label">// Loved by Developers</div>
+        <h2 class="section-title">Trusted by engineers<br>worldwide</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <p class="testimonial-quote">"Param's spec-driven workflow turned a two-week feature into a two-day sprint. The agent hooks alone saved us hundreds of hours of manual documentation."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RK</div>
+            <div>
+              <div class="author-name">Rafi Kurniawan</div>
+              <div class="author-role">CTO, TechVenture ID</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <p class="testimonial-quote">"I went from idea to a working prototype in a single afternoon. The way Param understands the full codebase context is unlike anything else I've tried."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SM</div>
+            <div>
+              <div class="author-name">Sarah Mitchell</div>
+              <div class="author-role">Senior Engineer, DataLabs</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <p class="testimonial-quote">"The CLI is a game-changer for our CI/CD pipeline. Param agents catch bugs, write test coverage, and explain errors better than any static tool we've used."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AJ</div>
+            <div>
+              <div class="author-name">Andi Junaedi</div>
+              <div class="author-role">DevOps Lead, CloudBridge</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <p class="testimonial-quote">"As a solo founder, Param is essentially my entire engineering team. It codes, tests, reviews, and documents — and it never asks for a raise."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PL</div>
+            <div>
+              <div class="author-name">Priya Laksmi</div>
+              <div class="author-role">Founder, Indie SaaS Builder</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <p class="testimonial-quote">"The MCP integrations let Param pull real data from our database and design system. It doesn't just write code — it writes the *right* code for our context."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">TH</div>
+            <div>
+              <div class="author-name">Thomas Hau</div>
+              <div class="author-role">Principal Architect, FinStack</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <p class="testimonial-quote">"Param lowered the barrier to building for our whole team. Junior devs ship like seniors. That's not an exaggeration — it's what we see every sprint."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">VN</div>
+            <div>
+              <div class="author-name">Vera Nindya</div>
+              <div class="author-role">Engineering Manager, GrowthCo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center">
+        <div class="section-label">// Simple Pricing</div>
+        <h2 class="section-title">Start free, scale fast</h2>
+        <p class="section-sub" style="margin:0 auto">No hidden fees. Every plan includes the core Param experience. Upgrade when your team grows.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="plan-name">Starter</div>
+          <div class="plan-desc">For individual developers exploring AI-assisted coding.</div>
+          <div class="plan-price">$0<span>/mo</span></div>
+          <div class="plan-period">Free forever</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> 500 agent credits / month</li>
+            <li><span class="check">✓</span> Spec-driven development</li>
+            <li><span class="check">✓</span> 3 agent hooks</li>
+            <li><span class="check">✓</span> CLI access</li>
+            <li><span class="check">✓</span> Community support</li>
+          </ul>
+          <button class="btn-plan btn-plan-ghost">Get Started Free</button>
+        </div>
+        <div class="pricing-card featured reveal">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-desc">For serious developers who need unlimited power.</div>
+          <div class="plan-price">$29<span>/mo</span></div>
+          <div class="plan-period">Billed monthly</div>
+          <ul class="plan-features">
+            <li><span class="check red">✓</span> Unlimited agent credits</li>
+            <li><span class="check red">✓</span> Unlimited hooks</li>
+            <li><span class="check red">✓</span> Priority AI models</li>
+            <li><span class="check red">✓</span> Advanced context management</li>
+            <li><span class="check red">✓</span> All MCP integrations</li>
+            <li><span class="check red">✓</span> Priority support</li>
+          </ul>
+          <button class="btn-plan btn-plan-primary">Start Pro Trial</button>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-desc">For teams that need security, compliance, and control.</div>
+          <div class="plan-price">Custom</div>
+          <div class="plan-period">Contact for pricing</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Everything in Pro</li>
+            <li><span class="check">✓</span> SOC 2 compliance</li>
+            <li><span class="check">✓</span> Private deployment</li>
+            <li><span class="check">✓</span> SSO / SAML</li>
+            <li><span class="check">✓</span> Dedicated SLA</li>
+            <li><span class="check">✓</span> Custom model configs</li>
+          </ul>
+          <button class="btn-plan btn-plan-ghost">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="section-label reveal">// Start Building Now</div>
+    <h2 class="section-title reveal">
+      Your best code is<br>
+      <span style="background:linear-gradient(135deg,var(--purple-glow),var(--red-vivid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">waiting to be written.</span>
+    </h2>
+    <p class="section-sub reveal" style="margin:24px auto 48px;text-align:center">Download Param free. No credit card required. Start shipping in minutes.</p>
+    <div class="hero-actions reveal">
+      <a href="#" class="btn-primary btn-large">Download Param Free</a>
+      <a href="#" class="btn-outline-large">Read the Docs</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <div class="logo">Param</div>
+      <p class="footer-tagline">AI-powered development from<br>prototype to production.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">CLI</a></li>
+        <li><a href="#">Agent Hooks</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Developers</h4>
+      <ul>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">API Reference</a></li>
+        <li><a href="#">MCP Integrations</a></li>
+        <li><a href="#">Examples</a></li>
+        <li><a href="#">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2025 Param, Inc. All rights reserved.</p>
+    <p>Built with ♥ for developers who ship.</p>
+  </div>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Spec step active
+    document.querySelectorAll('.spec-step').forEach(step => {
+      step.addEventListener('click', () => {
+        document.querySelectorAll('.spec-step').forEach(s => s.classList.remove('active'));
+        step.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
